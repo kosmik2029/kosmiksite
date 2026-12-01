@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2ef">
+  <meta name="description" content="Шаблон сайта студии косметологии — услуги, специалисты, отзывы и запись онлайн.">
+  <title>ÉLAN — студия косметологии</title>
+  <style>
+    :root{
+      --bg:#f7f2ef; --paper:#fffdfa; --ink:#302b29; --muted:#817773;
+      --accent:#a77d70; --accent-dark:#805b50; --line:#e9dfda;
+      --soft:#eee3de; --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --radius:22px; --shadow:0 18px 55px rgba(68,45,36,.09);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    .wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    .topline{background:#302b29;color:#f8f2ef;text-align:center;padding:9px 16px;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+    header{position:sticky;top:0;z-index:20;background:rgba(247,242,239,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(233,223,218,.8)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .logo{font-family:var(--serif);font-size:29px;letter-spacing:.12em}
+    .logo small{display:block;font:9px var(--sans);letter-spacing:.28em;color:var(--muted);text-align:center;margin-top:-3px}
+    .links{display:flex;gap:27px;font-size:13px;color:#625954}
+    .links a:hover{color:var(--accent-dark)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;background:var(--accent);color:white;padding:14px 23px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.2s}
+    .btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+    .btn.outline{background:transparent;color:var(--ink);border:1px solid #cdbbb3}
+    .menu-btn{display:none;background:none;border:0;font-size:25px;color:var(--ink)}
+    .hero{padding:42px 0 70px}
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;min-height:570px;background:var(--paper);border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+    .hero-copy{padding:clamp(35px,6vw,78px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+    .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-dark);font-weight:600}
+    h1,h2,h3,p{margin-top:0}
+    h1{font:clamp(42px,5.3vw,68px)/1.04 var(--serif);font-weight:400;letter-spacing:-.035em;margin:20px 0}
+    h1 em{color:var(--accent);font-weight:400}
+    .lead{max-width:440px;color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:27px}
+    .hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+    .micro{font-size:11px;color:var(--muted);margin-top:24px}
+    .hero-photo{position:relative;min-height:430px;background:linear-gradient(145deg,#d9c5bb,#b18e80 55%,#7d6159);overflow:hidden}
+    .hero-photo:before{content:"";position:absolute;width:68%;height:88%;left:17%;top:9%;border-radius:48% 48% 8px 8px;background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.04)),radial-gradient(ellipse at 50% 35%,#f1ded3 0 18%,#b98776 19% 34%,#6f5149 35% 58%,#d4b8aa 59%);filter:saturate(.7);box-shadow:25px 20px 50px #65483d55}
+    .hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,242,239,.12),transparent 40%),radial-gradient(circle at 80% 15%,#f8e9df66,transparent 30%)}
+    .photo-note{position:absolute;z-index:2;right:26px;bottom:24px;color:white;font:italic 18px var(--serif)}
+    .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:27px 0;border-bottom:1px solid var(--line)}
+    .trust-item{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left}
+    .trust strong{display:block;font:24px var(--serif);font-weight:400}
+    .trust span{font-size:11px;color:var(--muted)}
+    section{padding:86px 0}
+    .section-head{max-width:650px;margin:0 auto 42px;text-align:center}
+    h2{font:clamp(34px,4vw,48px)/1.12 var(--serif);font-weight:400;letter-spacing:-.025em;margin:13px 0}
+    .section-head p{color:var(--muted);font-size:14px;line-height:1.8}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service{background:var(--paper);padding:27px;border:1px solid var(--line);border-radius:var(--radius);transition:.2s}
+    .service:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .service .num{font:italic 18px var(--serif);color:var(--accent)}
+    .service h3{font:25px var(--serif);font-weight:400;margin:18px 0 8px}
+    .service p{font-size:13px;color:var(--muted);min-height:60px}
+    .service-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:17px;margin-top:18px;font-size:12px}
+    .service-bottom b{font-weight:600}
+    .about{background:#eee5e0}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+    .about-art{height:470px;border-radius:220px 220px 18px 18px;background:linear-gradient(155deg,#d9c3b8,#b58f80 58%,#80635b);position:relative;overflow:hidden}
+    .about-art:before{content:"";position:absolute;width:56%;height:80%;left:22%;bottom:-7%;border-radius:48% 48% 5px 5px;background:linear-gradient(150deg,#f5e5dc,#b98e7e 55%,#72564e);box-shadow:inset 20px 0 30px #fff5}
+    .about-art:after{content:"";position:absolute;width:80%;height:30%;left:10%;top:12%;border:1px solid #fff8;border-radius:50%;transform:rotate(-25deg)}
+    .about-copy p{color:#71645e;font-size:14px;line-height:1.9}
+    .checks{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:25px 0 30px;font-size:12px}
+    .checks span:before{content:"✦";color:var(--accent);margin-right:9px}
+    .specialists{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .person{background:var(--paper);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+    .person-img{height:260px;background:linear-gradient(145deg,#d9c6bc,#aa8578);position:relative}
+    .person-img:before{content:"";position:absolute;width:43%;height:78%;left:28%;bottom:0;border-radius:50% 50% 0 0;background:linear-gradient(140deg,#f1d9cb,#956d60)}
+    .person:nth-child(2) .person-img{background:linear-gradient(145deg,#c8b7a9,#8e7568)}
+    .person:nth-child(3) .person-img{background:linear-gradient(145deg,#e1cfc3,#b28d7e)}
+    .person-info{padding:20px 22px}
+    .person-info h3{font:23px var(--serif);font-weight:400;margin:0 0 3px}
+    .person-info p{font-size:12px;color:var(--muted);margin:0}
+    .reviews{background:#302b29;color:#f8f2ef}
+    .reviews .eyebrow{color:#d4b1a3}
+    .reviews .section-head p{color:#c2b5ae}
+    .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .review{padding:26px;border:1px solid #5b504b;border-radius:var(--radius);background:#393330}
+    .stars{color:#d6ad9e;letter-spacing:3px;font-size:12px}
+    .review blockquote{font:italic 19px/1.5 var(--serif);margin:17px 0 23px;color:#f1e7e1}
+    .review small{color:#c2b5ae;font-size:11px}
+    .gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:180px 180px;gap:13px}
+    .gallery div{border-radius:16px;background:linear-gradient(145deg,#e2d0c6,#b28b7e);position:relative;overflow:hidden}
+    .gallery div:nth-child(1){grid-row:span 2;background:linear-gradient(145deg,#d9c5ba,#8d6a5e)}
+    .gallery div:nth-child(2){background:linear-gradient(145deg,#e7d8ce,#b79a8c)}
+    .gallery div:nth-child(3){background:linear-gradient(145deg,#cbb6aa,#9a7568)}
+    .gallery div:nth-child(4){background:linear-gradient(145deg,#e8d9d0,#c2a395)}
+    .gallery div:nth-child(5){background:linear-gradient(145deg,#d4c0b5,#8c6b60)}
+    .gallery div:after{content:"";position:absolute;inset:18% 25%;border-radius:50% 50% 8px 8px;background:linear-gradient(150deg,#f2dfd5aa,#72554c99);border:1px solid #ffffff44}
+    .contact{background:#eee5e0}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:stretch}
+    .contact-info p{color:#756963;font-size:13px}
+    .contact-line{padding:17px 0;border-bottom:1px solid #d9c9c1}
+    .contact-line b{display:block;font:20px var(--serif);font-weight:400;margin-bottom:4px}
+    .contact-line span{font-size:12px;color:#766a64}
+    .map{min-height:380px;border-radius:var(--radius);background:#d9d2c9;position:relative;overflow:hidden;display:grid;place-items:center}
+    .map:before{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(35deg,transparent 0 44px,#f6f1e9 45px 54px,transparent 55px 105px),repeating-linear-gradient(120deg,transparent 0 70px,#c1c6b7 71px 79px,transparent 80px 130px);transform:rotate(-8deg)}
+    .map-pin{position:relative;background:var(--paper);padding:16px 20px;border-radius:14px;box-shadow:var(--shadow);text-align:center;font-size:12px}
+    .map-pin strong{display:block;font:20px var(--serif);margin-bottom:4px}
+    .booking{padding:72px 0;background:var(--paper)}
+    .booking-inner{max-width:760px;margin:auto;text-align:center}
+    .booking-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;text-align:left}
+    .booking-form input,.booking-form textarea{width:100%;padding:15px 16px;border:1px solid var(--line);border-radius:12px;background:#fffdfa;outline:none;color:var(--ink)}
+    .booking-form input:focus,.booking-form textarea:focus{border-color:var(--accent)}
+    .booking-form textarea{grid-column:span 2;min-height:90px;resize:vertical}
+    .booking-form button{grid-column:span 2;justify-self:center;min-width:220px}
+    .form-note{font-size:10px;color:var(--muted);margin-top:13px}
+    footer{background:#302b29;color:#d9ccc5;padding:30px 0}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:11px}
+    .footer-logo{font:24px var(--serif);letter-spacing:.12em;color:white}
+    .mobile-cta{display:none}
+    @media(max-width:850px){
+      .links{gap:14px}.links a{font-size:11px}.nav>.btn{padding:12px 16px}
+      .hero-grid{grid-template-columns:1fr  .85fr}.hero-copy{padding:36px}
+      .about-grid{gap:35px}.about-art{height:400px}
+    }
+    @media(max-width:680px){
+      .wrap{width:min(100% - 32px,520px)}
+      .topline{font-size:9px;padding:8px}
+      .nav{height:66px}.logo{font-size:25px}
+      .menu-btn{display:block}.nav>.btn{display:none}
+      .links{display:none;position:absolute;top:66px;left:0;right:0;background:var(--bg);padding:20px 24px 24px;flex-direction:column;gap:17px;border-bottom:1px solid var(--line)}
+      .links.open{display:flex}.links a{font-size:14px}
+      .hero{padding:18px 0 35px}
+      .hero-grid{display:flex;flex-direction:column-reverse;min-height:0;border-radius:20px}
+      .hero-photo{min-height:260px}.hero-photo:before{width:48%;left:26%;height:95%;top:8%}
+      .hero-copy{padding:30px 25px 32px}
+      h1{font-size:43px;margin:14px 0}.lead{font-size:13px}
+      .hero-actions{gap:14px}.hero-actions .btn{width:100%}
+      .trust{gap:8px;padding:20px 0}.trust-item{gap:6px;flex-direction:column;text-align:center}
+      .trust strong{font-size:21px}.trust span{font-size:9px}
+      section{padding:60px 0}.section-head{margin-bottom:28px}
+      .services,.specialists,.review-grid{grid-template-columns:1fr}
+      .service p{min-height:0}.about-grid,.contact-grid{grid-template-columns:1fr;gap:28px}
+      .about-art{height:330px;width:78%;margin:auto}
+      .checks{font-size:11px;gap:10px}
+      .person-img{height:230px}
+      .review{padding:23px}
+      .gallery{grid-template-columns:1fr 1fr;grid-template-rows:150px 150px 150px}
+      .gallery div:nth-child(1){grid-row:auto;grid-column:span 2}
+      .map{min-height:280px}
+      .booking{padding:58px 0}
+      .booking-form{grid-template-columns:1fr}
+      .booking-form textarea,.booking-form button{grid-column:auto}
+      .footer-row{flex-direction:column;text-align:center}
+      .mobile-cta{display:flex;position:fixed;z-index:19;bottom:12px;left:12px;right:12px}
+      .mobile-cta .btn{width:100%;box-shadow:0 8px 25px #302b2940}
+      body{padding-bottom:66px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">Забота о вашей естественной красоте · Запись по предварительной записи</div>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#home">ÉLAN<small>КОСМЕТОЛОГИЯ</small></a>
+      <nav class="links" id="navLinks">
+        <a href="#services">Услуги</a><a href="#about">О студии</a><a href="#team">Специалисты</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+      </nav>
+      <a class="btn" href="#booking">Записаться</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="wrap hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Студия эстетической косметологии</div>
+          <h1>Красота —<br>в гармонии <em>с собой</em></h1>
+          <p class="lead">Профессиональный уход, современные методики и деликатный подход. Помогаем коже выглядеть здоровой и сияющей.</p>
+          <div class="hero-actions"><a class="btn" href="#booking">Записаться на консультацию <span>↗</span></a><a class="btn outline" href="#services">Наши услуги</a></div>
+          <div class="micro">Индивидуальный план ухода · Комфортная атмосфера · Внимание к деталям</div>
+        </div>
+        <div class="hero-photo"><div class="photo-note">Ваша красота. Ваш ритм.</div></div>
+      </div>
+      <div class="trust">
+        <div class="trust-item"><strong>01</strong><span>Индивидуальный<br>подход</span></div>
+        <div class="trust-item"><strong>02</strong><span>Проверенные<br>методики</span></div>
+        <div class="trust-item"><strong>03</strong><span>Забота на каждом<br>этапе</span></div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Что мы предлагаем</div><h2>Услуги для вашей кожи</h2><p>Подберём процедуру с учётом особенностей кожи и ваших пожеланий. Стоимость и длительность указаны как пример — замените на актуальные данные.</p></div>
+        <div class="services">
+          <article class="service"><div class="num">01 / Уход</div><h3>Уходовые процедуры</h3><p>Очищение, увлажнение и восстановление естественного сияния кожи.</p><div class="service-bottom"><b>от 3 500 ₽</b><a href="#booking">Подробнее ↗</a></div></article>
+          <article class="service"><div class="num">02 / Аппаратная косметология</div><h3>Аппаратные методики</h3><p>Современные технологии для решения индивидуальных эстетических задач.</p><div class="service-bottom"><b>от 5 000 ₽</b><a href="#booking">Подробнее ↗</a></div></article>
+          <article class="service"><div class="num">03 / Эстетика</div><h3>Эстетическая косметология</h3><p>Деликатные процедуры и персональные программы ухода за лицом.</p><div class="service-bottom"><b>от 4 000 ₽</b><a href="#booking">Подробнее ↗</a></div></article>
+          <article class="service"><div class="num">04 / Чистка</div><h3>Чистка лица</h3><p>Профессиональный уход с учётом типа и текущего состояния кожи.</p><div class="service-bottom"><b>от 3 000 ₽</b><a href="#booking">Подробнее ↗</a></div></article>
+          <article class="service"><div class="num">05 / Пилинги</div><h3>Пилинги</h3><p>Обновление кожи и выравнивание её тона по показаниям специалиста.</p><div class="service-bottom"><b>от 3 500 ₽</b><a href="#booking">Подробнее ↗</a></div></article>
+          <article class="service"><div class="num">06 / Консультация</div><h3>Подбор домашнего ухода</h3><p>Понятная система ухода и рекомендации, которые легко соблюдать.</p><div class="service-bottom"><b>от 1 500 ₽</b><a href="#booking">Подробнее ↗</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap about-grid">
+        <div class="about-art" aria-label="Декоративная иллюстрация"></div>
+        <div class="about-copy"><div class="eyebrow">Наша философия</div><h2>Уход, который начинается с внимания</h2><p>ÉLAN — пространство эстетики и заботы о себе. Мы начинаем с диалога, внимательно изучаем запрос и предлагаем только те решения, которые подходят именно вам.</p><p>Наша цель — не изменить вас, а подчеркнуть вашу естественную красоту и помочь чувствовать себя уверенно.</p><div class="checks"><span>Персональные рекомендации</span><span>Комфортная атмосфера</span><span>Прозрачная стоимость</span><span>Внимательный сервис</span></div><a class="btn" href="#booking">Познакомиться со студией ↗</a></div>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Команда</div><h2>В надёжных руках</h2><p>Познакомьтесь со специалистами студии. Добавьте реальные фотографии, имена, образование и подтверждённую квалификацию.</p></div>
+        <div class="specialists">
+          <article class="person"><div class="person-img"></div><div class="person-info"><h3>Имя Фамилия</h3><p>Врач-косметолог · Стаж 8 лет</p></div></article>
+          <article class="person"><div class="person-img"></div><div class="person-info"><h3>Имя Фамилия</h3><p>Косметолог-эстетист · Стаж 6 лет</p></div></article>
+          <article class="person"><div class="person-img"></div><div class="person-info"><h3>Имя Фамилия</h3><p>Специалист по уходу · Стаж 5 лет</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Ваши впечатления</div><h2>Тёплые слова клиентов</h2><p>Здесь можно разместить реальные отзывы из Яндекс Карт, 2ГИС или социальных сетей.</p></div>
+        <div class="review-grid">
+          <article class="review"><div class="stars">★★★★★</div><blockquote>«Очень приятная атмосфера и внимательный специалист. Всё подробно объяснили, результатом довольна».</blockquote><small>Анна · Отзыв клиента</small></article>
+          <article class="review"><div class="stars">★★★★★</div><blockquote>«Понравился индивидуальный подход. Никаких лишних процедур — только понятные рекомендации».</blockquote><small>Мария · Отзыв клиента</small></article>
+          <article class="review"><div class="stars">★★★★★</div><blockquote>«Уютная студия, заботливое отношение и ощущение, что ты действительно в надёжных руках».</blockquote><small>Екатерина · Отзыв клиента</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Атмосфера ÉLAN</div><h2>Пространство красоты</h2><p>Замените цветные заглушки фотографиями интерьера, кабинетов и деталей студии.</p></div>
+        <div class="gallery"><div></div><div></div><div></div><div></div><div></div></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacts">
+      <div class="wrap contact-grid">
+        <div class="contact-info"><div class="eyebrow">Будем рады встрече</div><h2>Как нас найти</h2><p>Приходите на консультацию — поможем подобрать комфортный план ухода.</p>
+          <div class="contact-line"><b>Адрес</b><span>Укажите улицу, дом, город</span></div>
+          <div class="contact-line"><b>Время работы</b><span>Пн–Сб: 10:00–20:00 · Вс: по записи</span></div>
+          <div class="contact-line"><b>Телефон</b><span>+7 (000) 000-00-00</span></div>
+          <div class="contact-line"><b>Социальные сети</b><span>Telegram · VK · Instagram*</span></div>
+        </div>
+        <div class="map"><div class="map-pin"><strong>ÉLAN</strong>Добавьте сюда карту с точным адресом<br><a href="https://yandex.ru/maps/" target="_blank" rel="noopener">Открыть Яндекс Карты ↗</a></div></div>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="wrap booking-inner"><div class="eyebrow">Первый шаг к заботе о себе</div><h2>Запишитесь на консультацию</h2><p class="lead" style="margin:0 auto">Оставьте контакты — администратор свяжется с вами и подберёт удобное время.</p>
+        <form class="booking-form" id="bookingForm">
+          <input required name="name" placeholder="Ваше имя" aria-label="Ваше имя">
+          <input required name="phone" type="tel" placeholder="Номер телефона" aria-label="Номер телефона">
+          <textarea name="message" placeholder="Какая процедура вас интересует? (необязательно)" aria-label="Комментарий"></textarea>
+          <button class="btn" type="submit">Отправить заявку ↗</button>
+        </form>
+        <div class="form-note" id="formNote">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Добавьте ссылку на вашу политику конфиденциальности.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-row"><div class="footer-logo">ÉLAN</div><span>© 2025 ÉLAN · Студия косметологии</span><span>Политика конфиденциальности</span></div></footer>
+  <div class="mobile-cta"><a class="btn" href="#booking">Записаться на консультацию ↗</a></div>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+    document.getElementById('bookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('formNote').textContent =
+        'Это демонстрационная форма шаблона. Подключите её к CRM, почте или Telegram, чтобы получать реальные заявки.';
+    });
+  </script>
+</body>
+</html>
